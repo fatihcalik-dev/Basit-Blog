@@ -1,0 +1,306 @@
+/* Tema değişkenleri */
+:root {
+  --manzara: url("manzara-gunduz.svg");
+  --yuzey: rgb(255 255 255 / .8);
+  --metin: #20163f;
+  --soluk: #4d436e;
+  --cizgi: rgb(90 60 170 / .3);
+  --vurgu: #6d28d9;
+  --tehlike: #b0134f;
+  color-scheme: light;
+}
+
+:root[data-tema="koyu"] {
+  --manzara: url("manzara-gece.svg");
+  --yuzey: rgb(18 18 48 / .75);
+  --metin: #f1eeff;
+  --soluk: #bdb6e0;
+  --cizgi: rgb(180 170 255 / .3);
+  --vurgu: #67e8f9;
+  --tehlike: #ff8fbc;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--zemin);
+  color: var(--metin);
+  font: 1rem/1.6 system-ui, sans-serif;
+  padding: 1rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-bottom: .75rem;
+}
+
+.ust,
+.duzen {
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 3px double var(--cizgi);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.duzen {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panel,
+.kart,
+dialog {
+  background: var(--yuzey);
+  color: var(--metin);
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: .25rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  padding: .6rem .75rem;
+  margin-bottom: 1rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.hatali {
+  border-color: var(--tehlike);
+}
+
+:focus-visible {
+  outline: 3px solid var(--vurgu);
+  outline-offset: 2px;
+}
+
+.btn {
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  color: var(--metin);
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  padding: .45rem .9rem;
+}
+
+.btn:hover {
+  border-color: var(--vurgu);
+}
+
+.ana {
+  background: var(--vurgu);
+  border-color: var(--vurgu);
+  color: var(--vurgu-metin);
+}
+
+.tehlike {
+  color: var(--tehlike);
+}
+
+.butonlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.uyari {
+  color: var(--tehlike);
+  border-left: 4px solid var(--tehlike);
+  padding-left: .75rem;
+  margin-bottom: 1rem;
+}
+
+/* Yazı kartları: sol kenardaki çizgi defter havası verir */
+.kart {
+  border-left: 4px solid var(--vurgu);
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.tarih {
+  color: var(--soluk);
+  font-size: .85rem;
+  margin: .25rem 0 .75rem;
+}
+
+.metin {
+  white-space: pre-wrap;
+  margin-bottom: 1rem;
+}
+
+.metin.kisa {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  max-height: 6.4em;
+  overflow: hidden;
+}
+
+.bos {
+  text-align: center;
+  color: var(--soluk);
+  border: 2px dashed var(--cizgi);
+  border-radius: 8px;
+  padding: 2rem 1rem;
+}
+
+dialog {
+  margin: auto;
+  width: min(26rem, 92vw);
+}
+
+dialog::backdrop {
+  background: rgb(10 15 30 / .6);
+}
+
+dialog p {
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.bildirim {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: calc(100% - 2rem);
+  background: var(--metin);
+  color: var(--zemin);
+  padding: .75rem 1rem;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+
+.bildirim.goster {
+  opacity: 1;
+}
+
+@media (min-width: 52rem) {
+  .duzen {
+    grid-template-columns: 22rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* ---------- Manzara arka planı ---------- */
+body {
+  background: none;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--manzara) center / cover no-repeat;
+}
+
+/* ---------- Cam efekti ---------- */
+.ust,
+.panel,
+.kart,
+.duzen>section:last-child,
+dialog {
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgb(30 10 80 / .25);
+}
+
+.ust {
+  padding: 1rem 1.25rem;
+}
+
+.duzen>section:last-child {
+  padding: 1.25rem;
+}
+
+.kart {
+  border-left: 5px solid var(--vurgu);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.kart:nth-child(3n+2) {
+  border-left-color: #ec4899;
+}
+
+.kart:nth-child(3n) {
+  border-left-color: #f59e0b;
+}
+
+input,
+textarea {
+  background: rgb(127 110 220 / .1);
+  border-radius: 12px;
+}
+
+/* ---------- Şeffaf, parlayan (bloom) butonlar ---------- */
+.btn {
+  --isik: var(--vurgu);
+  border: 1.5px solid var(--isik);
+  border-radius: 999px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--isik) 10%, transparent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--isik) 45%, transparent);
+  transition: box-shadow .25s, background-color .25s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  border-color: var(--isik);
+  background: color-mix(in srgb, var(--isik) 25%, transparent);
+  box-shadow: 0 0 12px var(--isik), 0 0 32px var(--isik), inset 0 0 12px color-mix(in srgb, var(--isik) 40%, transparent);
+}
+
+.ana {
+  color: var(--metin);
+}
+
+.tehlike {
+  --isik: var(--tehlike);
+}

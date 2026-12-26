@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basit Blog</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="ust">
+    <h1>Basit Blog</h1>
+    <button type="button" id="temaButonu" class="btn"></button>
+  </header>
+
+  <main class="duzen">
+    <section class="panel" aria-labelledby="formBasligi">
+      <h2 id="formBasligi">Yeni yazı</h2>
+      <form id="yaziFormu" novalidate>
+        <label for="baslik">Başlık</label>
+        <input type="text" id="baslik" maxlength="100" placeholder="Yazınıza bir başlık verin" required>
+        <label for="icerik">İçerik</label>
+        <textarea id="icerik" rows="8" placeholder="Aklınızdakileri yazın..." required></textarea>
+        <p id="formUyari" class="uyari" role="alert" hidden></p>
+        <div class="butonlar">
+          <button type="submit" id="kaydetButonu" class="btn ana">Yazıyı Ekle</button>
+          <button type="button" id="iptalButonu" class="btn" hidden>İptal</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="listeBasligi">
+      <h2 id="listeBasligi">Yazılar</h2>
+      <input type="search" id="arama" placeholder="Başlık veya içerikte ara" aria-label="Yazılarda ara">
+      <p id="bosDurum" class="bos" hidden></p>
+      <div id="yaziListesi"></div>
+    </section>
+  </main>
+
+  <dialog id="silModali" aria-labelledby="silBasligi">
+    <h2 id="silBasligi">Yazı silinsin mi?</h2>
+    <p id="silMetni"></p>
+    <form method="dialog" class="butonlar">
+      <button class="btn" value="iptal" autofocus>Vazgeç</button>
+      <button class="btn tehlike" value="sil">Sil</button>
+    </form>
+  </dialog>
+
+  <div id="bildirim" class="bildirim" role="status"></div>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
